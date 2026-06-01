@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.15)
+project(irmel CXX)
+add_subdirectory(ams-math)
+add_library(irmel INTERFACE)
+target_compile_features(irmel INTERFACE cxx_std_20)
+target_include_directories(irmel INTERFACE include)
+target_link_libraries(irmel INTERFACE ams_math)
