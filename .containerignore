@@ -1,0 +1,6 @@
+.git/
+build/
+ams-math/.git/
+ams-math/build/
+.cache/
+tmp/

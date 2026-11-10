@@ -8,12 +8,19 @@ The IR-specific MFA Encapsulation Layer definitions extending the common `mel` l
 - IR Command and Control (C2) interfaces (e.g. NUC, Gain, Reticle Control, Camera Protect)
 - Bounding box configuration
 
-## Build
+## Build and validation
 
-Dependencies (`ams-math`) are automatically fetched by the build targets if not already present. You can validate the headers and build the project structure locally:
+Dependencies (`ams-math`) are automatically fetched by the build targets if not already present. Validate headers, build the project structure, run lint checks, and verify repository documentation locally:
+
+```bash
+make gate
+```
+
+You can also run incremental checks:
 
 ```bash
 make check
+make audit
 ```
 
 By default, dependencies are cloned from `https://gitlab.com/open-arsenal/ams-gra/hello-world-sk/libraries`.
@@ -23,16 +30,19 @@ If `HELLO_WORLD_SK_NAMESPACE` is set, Make clones dependencies from `https://$(C
 To use an alternate mirror or namespace directly, override `CI_SERVER_FQDN` and/or `HELLO_WORLD_SK_NAMESPACE`:
 
 ```bash
-make CI_SERVER_FQDN=custom-mirror.example.com HELLO_WORLD_SK_NAMESPACE=custom/namespace check
+make CI_SERVER_FQDN=custom-mirror.example.com HELLO_WORLD_SK_NAMESPACE=custom/namespace gate
 ```
 
-The container build validates the environment parity:
+The multi-stage container build validates environment parity and packages the runtime image:
 
 ```bash
-docker build -t ir-mel-test -f Containerfile .
+podman build -t ir-mel -f Containerfile .
 ```
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the local verification workflow, code style guidelines, and merge request requirements.
 
 ## License
 
 This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) and [INTENT.md](INTENT.md) files for details.
-
